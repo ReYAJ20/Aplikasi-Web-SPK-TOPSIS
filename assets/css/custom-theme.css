@@ -1,0 +1,1167 @@
+/* ==========================================================================
+   CUSTOM THEME - SPK TOPSIS (PEMPROV SUMBAR GREEN & ORANGE PALETTE)
+   Green (Process/Input): #5A7A2E | #7C9A4A | #5C8A3A | #A8D06A
+   Orange (Output/Result): #E8720C | #F0A868 | #F5C89A
+   Neutral (Readability):  #FFFFFF | #F0F2ED | #3D3D3D | #E8F0D8
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:ital,wght@1,600;1,700;1,800&display=swap');
+
+:root {
+  /* Green System Palette (Input & Process) */
+  --green-dark: #5A7A2E;
+  --green-olive: #7C9A4A;
+  --green-medium: #5C8A3A;
+  --green-light: #A8D06A;
+  --green-box-bg: #E8F0D8;
+  
+  /* Orange Decision Palette (Output & Results) */
+  --orange-main: #E8720C;
+  --orange-highlight: #F0A868;
+  --orange-light: #F5C89A;
+  
+  /* Neutrals */
+  --bg-main: #F0F2ED;
+  --bg-card: #FFFFFF;
+  --text-main: #3D3D3D;
+  --text-heading: #1A2E05;
+  
+  /* Gradients */
+  --grad-sidebar: linear-gradient(180deg, #445D22 0%, #5A7A2E 50%, #6B8E37 100%);
+  --grad-header: linear-gradient(135deg, #5A7A2E 0%, #7C9A4A 100%);
+  --grad-orange-btn: linear-gradient(135deg, #E8720C 0%, #F08424 100%);
+  --grad-orange-hover: linear-gradient(135deg, #F08424 0%, #F5983D 100%);
+  --grad-green-btn: linear-gradient(135deg, #5C8A3A 0%, #7C9A4A 100%);
+  
+  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --shadow-sm: 0 2px 8px rgba(90, 122, 46, 0.08);
+  --shadow-md: 0 8px 24px rgba(90, 122, 46, 0.1);
+  --shadow-lg: 0 16px 36px rgba(90, 122, 46, 0.15);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-family) !important;
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+  -webkit-font-smoothing: antialiased;
+  /* Jaring pengaman: kalau ada elemen manapun yang melebar tak sengaja,
+     jangan sampai seluruh halaman ikut bisa digeser ke samping di HP.
+     Konten lebar (tabel dsb) tetap bisa discroll sendiri lewat
+     .table-responsive, terpisah dari scroll halaman utama. */
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ==========================================================================
+   SIDEBAR STYLING (Hijau Tua & Olive)
+   ========================================================================== */
+.sidebar {
+  background: var(--grad-sidebar) !important;
+  box-shadow: 4px 0 25px rgba(90, 122, 46, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  /* Kunci sidebar agar tetap terlihat saat konten di-scroll (bukan ikut turun) */
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-self: flex-start;
+  z-index: 100;
+}
+
+/* Pastikan tetap bisa discroll (termasuk saat dikecilkan) agar tombol toggle
+   di bagian bawah tidak terpotong ketika menu lebih tinggi dari layar */
+.sidebar.toggled {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Scrollbar sidebar dibuat tipis & senada supaya tetap rapi */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+}
+
+.sidebar .sidebar-brand {
+  height: auto;
+  font-family: var(--font-family);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  /* Beri jarak lebih ke background di atas & samping, tapi lebih rapat ke garis divider di bawah */
+  padding: 1.6rem 1.5rem 0.85rem;
+}
+
+.sidebar .sidebar-brand .sidebar-brand-icon {
+  background: linear-gradient(135deg, var(--orange-main), var(--orange-highlight));
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(232, 114, 12, 0.4);
+}
+
+.sidebar .sidebar-brand .sidebar-brand-icon i {
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.sidebar .sidebar-brand .sidebar-brand-icon.sidebar-brand-icon-logo {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  padding: 4px;
+}
+
+.sidebar .sidebar-brand .sidebar-brand-icon.sidebar-brand-icon-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sidebar .sidebar-brand .sidebar-brand-text {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.sidebar-heading {
+  color: rgba(255, 255, 255, 0.65) !important;
+  font-weight: 700 !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase;
+  padding: 1rem 1.25rem 0.5rem !important;
+}
+
+.sidebar .nav-item {
+  margin: 0.2rem 0.75rem;
+}
+
+.sidebar .nav-item .nav-link {
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  transition: all 0.25s ease;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+}
+
+.sidebar .nav-item .nav-link i {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.05rem;
+  margin-right: 0.8rem;
+  transition: all 0.25s ease;
+}
+
+.sidebar .nav-item .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.sidebar .nav-item .nav-link:hover i {
+  color: var(--green-light);
+}
+
+.sidebar .nav-item.active .nav-link {
+  background: var(--green-olive) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid var(--green-light);
+}
+
+.sidebar .nav-item.active .nav-link i {
+  color: #ffffff !important;
+}
+
+.sidebar-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  margin: 0.75rem 1rem !important;
+}
+
+/* ==========================================================================
+   SIDEBAR TOGGLED / DIKECILKAN (mode ikon saja)
+   Style default SB Admin 2 untuk mode ini (ikon + teks kecil ditumpuk)
+   bentrok dengan gaya kustom di atas (ikon+teks sejajar horizontal),
+   sehingga teks menu yang panjang (mis. "Data Sub Kriteria") jadi
+   pecah 2-3 baris dan berantakan. Di sini disamakan: saat dikecilkan,
+   tampilkan ikon saja secara rapi dan center, teks disembunyikan
+   (nama menu tetap muncul lewat tooltip saat kursor diarahkan).
+   ========================================================================== */
+.sidebar.toggled .nav-item {
+  margin: 0.2rem 0.5rem;
+}
+
+.sidebar.toggled .nav-item .nav-link {
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 0;
+  width: auto;
+  text-align: center;
+}
+
+/* Matikan efek geser (translateX) saat mode ikon-saja: posisi tombol yang
+   berubah-ubah saat hover membuat tooltip ikut bergeser terus dan
+   berkedip-kedip. Highlight hover cukup lewat perubahan warna saja. */
+.sidebar.toggled .nav-item .nav-link:hover {
+  transform: none;
+}
+
+.sidebar.toggled .nav-item .nav-link span {
+  display: none !important;
+}
+
+.sidebar.toggled .nav-item .nav-link i {
+  margin-right: 0;
+  font-size: 1.1rem;
+}
+
+.sidebar.toggled .nav-item.active .nav-link {
+  border-left: none;
+  box-shadow: none;
+}
+
+.sidebar.toggled .sidebar-heading {
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+  font-size: 0.55rem !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#sidebarToggle {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ==========================================================================
+   TOPBAR & NAVBAR
+   ========================================================================== */
+.topbar {
+  height: 4.5rem;
+  background: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(90, 122, 46, 0.08) !important;
+  border-bottom: 3px solid var(--green-dark);
+}
+
+.topbar .nav-item .nav-link {
+  height: 4.5rem;
+}
+
+.topbar .img-profile {
+  height: 2.4rem;
+  width: 2.4rem;
+  border: 2px solid var(--green-olive);
+  box-shadow: 0 2px 8px rgba(90, 122, 46, 0.3);
+  object-fit: cover;
+}
+
+.topbar .dropdown-menu {
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 0.5rem;
+}
+
+.topbar .dropdown-item {
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.topbar .dropdown-item:hover {
+  background-color: rgba(90, 122, 46, 0.08);
+  color: var(--green-dark);
+}
+
+.topbar .dropdown-item i {
+  color: var(--green-dark) !important;
+}
+
+/* ==========================================================================
+   PAGE HEADINGS & TITLES
+   ========================================================================== */
+h1.h3, .page-heading-title {
+  color: var(--green-dark) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px;
+}
+
+h1.h3 i, .page-heading-title i {
+  color: var(--green-dark) !important;
+}
+
+/* ==========================================================================
+   CARDS & CONTAINERS
+   ========================================================================== */
+.card {
+  border: 1px solid rgba(90, 122, 46, 0.1) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md) !important;
+}
+
+.card-header {
+  background: var(--green-dark) !important;
+  color: #ffffff !important;
+  border-bottom: none !important;
+  padding: 1.1rem 1.5rem !important;
+}
+
+.card-header h6, .card-header .h6, .card-header h5 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+}
+
+.card-header h6 i, .card-header .h6 i {
+  color: var(--green-light) !important;
+  margin-right: 0.5rem;
+}
+
+/* Card Header Output/Result Variant */
+.card-header-orange {
+  background: linear-gradient(135deg, var(--orange-main), #D66300) !important;
+}
+
+/* Border Left Accents */
+.border-left-primary, .border-left-success {
+  border-left: 0.35rem solid var(--green-dark) !important;
+}
+.border-left-info {
+  border-left: 0.35rem solid var(--green-olive) !important;
+}
+.border-left-warning {
+  border-left: 0.35rem solid var(--orange-main) !important;
+}
+.border-left-danger {
+  border-left: 0.35rem solid #c53030 !important;
+}
+
+/* Dashboard Stat Cards */
+.stat-card-modern {
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(90, 122, 46, 0.12);
+  transition: all 0.3s ease;
+}
+
+.stat-card-modern:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card-icon.bg-green-dark { background: var(--green-dark); color: #fff; }
+.stat-card-icon.bg-green-olive { background: var(--green-olive); color: #fff; }
+.stat-card-icon.bg-green-medium { background: var(--green-medium); color: #fff; }
+.stat-card-icon.bg-orange-main { background: var(--orange-main); color: #fff; box-shadow: 0 4px 14px rgba(232, 114, 12, 0.35); }
+
+/* ==========================================================================
+   BUTTONS (Hijau Olive Sekunder & Oranye Keputusan Utama)
+   ========================================================================== */
+.btn {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.2rem !important;
+  transition: all 0.25s ease !important;
+  letter-spacing: 0.2px;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem !important;
+  font-size: 0.85rem !important;
+}
+
+/* Primary Decision & Result Action Buttons -> Oranye Utama */
+.btn-success, .btn-primary, .btn-orange-decision {
+  background: var(--grad-orange-btn) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(232, 114, 12, 0.3) !important;
+}
+
+.btn-success:hover, .btn-primary:hover, .btn-orange-decision:hover,
+.btn-success:focus, .btn-primary:focus {
+  background: var(--grad-orange-hover) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(232, 114, 12, 0.45) !important;
+}
+
+/* Secondary Actions -> Hijau Olive */
+.btn-secondary, .btn-green-secondary {
+  background: var(--green-olive) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(124, 154, 74, 0.25) !important;
+}
+
+.btn-secondary:hover, .btn-green-secondary:hover {
+  background: var(--green-dark) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.btn-warning {
+  background: var(--orange-highlight) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.btn-danger {
+  background: #c53030 !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   TABLES, MATRICES & DATATABLES
+   ========================================================================== */
+.table-responsive {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.table {
+  color: var(--text-main) !important;
+  margin-bottom: 0;
+}
+
+.table thead.bg-success, 
+.table thead.bg-primary,
+.table thead.bg-green-header {
+  background: var(--green-dark) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.table thead.bg-orange-header {
+  background: var(--orange-main) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.table thead th {
+  border: none !important;
+  padding: 1rem 0.85rem !important;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.table tbody td {
+  padding: 0.85rem !important;
+  vertical-align: middle;
+  border-color: #e2e8f0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(90, 122, 46, 0.05) !important;
+}
+
+/* TOPSIS Result Row Highlight */
+.row-rank-1 {
+  background-color: var(--orange-light) !important;
+  color: #1A2E05 !important;
+}
+
+.row-rank-1 td {
+  font-weight: 700 !important;
+}
+
+/* Small Value Box (D+, D-, Weights) */
+.box-val-small {
+  background-color: var(--green-box-bg);
+  border: 1px solid rgba(90, 122, 46, 0.2);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  display: inline-block;
+}
+
+/* Preference Score Vi Highlight */
+.val-preference {
+  color: var(--orange-main);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+/* Benefit & Cost Badges */
+.badge-benefit {
+  background-color: var(--green-medium);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.3em 0.7em;
+  border-radius: 20px;
+}
+
+.badge-cost {
+  background-color: #e53e3e;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.3em 0.7em;
+  border-radius: 20px;
+}
+
+/* Badge Rank 1 */
+.badge-rank-1 {
+  background-color: var(--orange-highlight) !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  padding: 0.4em 0.8em;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(232, 114, 12, 0.3);
+}
+
+/* DataTables Controls Styling */
+.page-item.active .page-link {
+  background: var(--green-dark) !important;
+  border-color: var(--green-dark) !important;
+  box-shadow: 0 4px 10px rgba(90, 122, 46, 0.3);
+}
+
+.page-link {
+  color: var(--green-dark);
+  border-radius: var(--radius-sm);
+  margin: 0 2px;
+  font-weight: 600;
+}
+
+.page-link:hover {
+  color: var(--green-olive);
+  background-color: rgba(90, 122, 46, 0.08);
+}
+
+/* ==========================================================================
+   FORM INPUTS & SELECTS
+   ========================================================================== */
+.form-control, select.form-control {
+  border-radius: var(--radius-sm) !important;
+  border: 1.5px solid #cbd5e0 !important;
+  padding: 0.6rem 0.9rem !important;
+  height: auto !important;
+  font-size: 0.95rem;
+  transition: all 0.25s ease !important;
+  background-color: #ffffff !important;
+}
+
+.form-control:focus, select.form-control:focus {
+  border-color: var(--green-dark) !important;
+  box-shadow: 0 0 0 0.2rem rgba(90, 122, 46, 0.2) !important;
+  background-color: #ffffff !important;
+}
+
+label {
+  font-weight: 700;
+  color: var(--text-heading);
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   ALERTS & BADGES
+   ========================================================================== */
+.alert-success {
+  background: rgba(90, 122, 46, 0.1) !important;
+  border: none !important;
+  border-left: 5px solid var(--green-dark) !important;
+  color: var(--green-dark) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600;
+}
+
+.alert-info {
+  background: rgba(124, 154, 74, 0.12) !important;
+  border: none !important;
+  border-left: 5px solid var(--green-olive) !important;
+  color: var(--green-dark) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600;
+}
+
+.alert-warning {
+  background: rgba(232, 114, 12, 0.1) !important;
+  border: none !important;
+  border-left: 5px solid var(--orange-main) !important;
+  color: var(--orange-main) !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   TEXT COLORS & HELPERS
+   ========================================================================== */
+.text-success, .text-primary {
+  color: var(--green-dark) !important;
+}
+
+.text-orange-main {
+  color: var(--orange-main) !important;
+}
+
+.text-gray-800 {
+  color: var(--text-heading) !important;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   LOGIN PAGE (login.php) - Split-screen layout
+   Kiri: panel hero foto gelap (logo, tagline, tentang TOPSIS)
+   Kanan: panel putih polos dengan motif sudut bergaya Minangkabau
+   ========================================================================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes floatBlob1 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.06); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(35px) scale(1.05); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body.login-bg {
+  background: #24331a;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* ---------- Split shell ---------- */
+.login-split {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.login-split-left {
+  position: relative;
+  flex: 0 0 54%;
+  max-width: 54%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 4.5rem;
+  color: #ffffff;
+}
+
+.login-split-right {
+  flex: 1;
+  background: #ffffff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 3rem;
+  overflow: hidden;
+  box-shadow: -24px 0 50px rgba(16, 26, 8, 0.12);
+}
+
+@media (max-width: 991.98px) {
+  .login-split {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .login-split-left {
+    flex: 0 0 auto;
+    max-width: 100%;
+    padding: 3rem 1.75rem;
+  }
+  .login-split-right {
+    padding: 2.75rem 1.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .login-split-left {
+    padding: 2.5rem 1.25rem;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 560px;
+  text-align: center;
+}
+
+.hero-content .hero-divider {
+  max-width: 220px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-content .tentang-topsis-box {
+  text-align: left;
+}
+
+/* ---------- Hero background photo + overlay + blobs ---------- */
+.bg-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.bg-photo-single {
+  background-image: url('../img/login-bg-pegawai.jpg');
+  background-position: center 28%;
+  filter: saturate(0.92) contrast(1.05) brightness(0.98);
+}
+
+@media (max-width: 767.98px) {
+  .bg-photo-single {
+    background-position: center 20%;
+  }
+}
+
+.bg-color-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, rgba(16, 26, 8, 0.92) 0%, rgba(23, 36, 12, 0.88) 35%, rgba(35, 52, 18, 0.85) 65%, rgba(45, 64, 24, 0.82) 100%),
+    linear-gradient(0deg, rgba(10, 16, 5, 0.35) 0%, rgba(10, 16, 5, 0) 18%, rgba(10, 16, 5, 0) 82%, rgba(10, 16, 5, 0.4) 100%);
+}
+
+.blob-orange {
+  position: absolute;
+  top: -8%;
+  right: -6%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(232, 114, 12, 0.32) 0%, rgba(232, 114, 12, 0) 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 2;
+  pointer-events: none;
+  animation: floatBlob1 8s ease-in-out infinite;
+}
+
+.blob-green {
+  position: absolute;
+  bottom: -8%;
+  left: -6%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(168, 208, 106, 0.32) 0%, rgba(168, 208, 106, 0) 70%);
+  border-radius: 50%;
+  filter: blur(45px);
+  z-index: 2;
+  pointer-events: none;
+  animation: floatBlob2 10s ease-in-out infinite;
+}
+
+.fade-in-content {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---------- Motif sudut bergaya Minangkabau (panel kanan) ----------
+   Pola motif-corner1.png diulang (tile) membentuk hamparan ornamen di
+   sudut, lalu di-mask dengan gradient radial supaya pudar lembut ke
+   arah tengah form -> kesan elegan, jelas di sudut, tidak mengganggu
+   keterbacaan konten. */
+.motif-corner {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background-image: url('../img/motif-corner1.png');
+  background-repeat: repeat;
+  background-size: 100px 67px;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(circle at top left, #000 0%, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 75%);
+          mask-image: radial-gradient(circle at top left, #000 0%, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 75%);
+}
+
+.motif-corner-tl {
+  top: 0;
+  left: 0;
+  background-position: 0 0;
+}
+
+.motif-corner-br {
+  bottom: 0;
+  right: 0;
+  background-position: 0 0;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 575.98px) {
+  .motif-corner {
+    width: 165px;
+    height: 165px;
+    background-size: 58px 39px;
+    opacity: 0.45;
+    -webkit-mask-image: radial-gradient(circle at top left, #000 0%, rgba(0, 0, 0, 0.7) 25%, rgba(0, 0, 0, 0.2) 48%, rgba(0, 0, 0, 0) 68%);
+            mask-image: radial-gradient(circle at top left, #000 0%, rgba(0, 0, 0, 0.7) 25%, rgba(0, 0, 0, 0.2) 48%, rgba(0, 0, 0, 0) 68%);
+  }
+}
+
+/* ---------- Logo badge ---------- */
+.hero-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.5rem;
+  margin-bottom: 1.4rem;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-logo-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+}
+
+.hero-logo-img {
+  height: 130px;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 575.98px) {
+  .hero-logo-badge {
+    padding: 0.7rem 1.1rem;
+    margin-bottom: 1.1rem;
+  }
+  .hero-logo-img {
+    height: 60px;
+  }
+}
+
+/* ---------- Tagline dua warna ---------- */
+.hero-tagline {
+  margin: 0.4rem 0 1.4rem;
+  font-family: 'Poppins', var(--font-family);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 575.98px) {
+  .hero-tagline {
+    font-size: 1.15rem;
+  }
+}
+
+.tagline-word {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-weight: 700;
+  padding-bottom: 12px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.tagline-green {
+  color: #B7E36B;
+}
+
+.tagline-orange {
+  color: #FFA84D;
+}
+
+.tagline-swash {
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  width: calc(100% - 4px);
+  height: 12px;
+  overflow: visible;
+}
+
+.tagline-swash path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.feature-tag {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+}
+
+.feature-tag-wrapper {
+  gap: 10px;
+}
+
+/* ---------- Tombol "Tentang TOPSIS" (toggle) ---------- */
+.btn-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.15rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-hero-outline:hover,
+.btn-hero-outline:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-hero-outline[aria-expanded="true"] {
+  background: rgba(240, 168, 104, 0.22);
+  border-color: var(--orange-highlight);
+}
+
+.tentang-topsis-box {
+  margin-top: 0.9rem;
+  padding: 1rem 1.25rem;
+  background: rgba(20, 32, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+/* Wrapper menahan tombol "Tentang TOPSIS" tetap di posisi statis di alur dokumen,
+   sedangkan panel keterangannya dilepas dari alur (position: absolute) supaya
+   saat dibuka/ditutup TIDAK mengubah tinggi .hero-content -> logo & tagline
+   di atasnya tidak ikut bergeser/ter-recenter. */
+.topsis-toggle-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.tentang-topsis-collapse {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: max-content;
+  max-width: min(420px, 90%);
+}
+
+.hero-divider {
+  border-color: rgba(255, 255, 255, 0.2);
+  margin: 1rem 0 1.2rem;
+}
+
+.hero-description {
+  line-height: 1.65;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- Panel form login (kanan, tanpa kartu mengambang) ---------- */
+.login-form-wrapper {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 400px;
+}
+
+.input-group-text-custom {
+  background-color: #f8f9fa;
+  border: 1.5px solid #cbd5e0;
+  border-right: none;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  color: #5A7A2E;
+  transition: all 0.25s ease;
+}
+
+.form-control-custom {
+  border: 1.5px solid #cbd5e0;
+  border-left: none;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  height: auto;
+  font-size: 0.92rem;
+  transition: all 0.25s ease;
+}
+
+.input-group:focus-within .input-group-text-custom {
+  border-color: #5A7A2E;
+  color: #5A7A2E;
+  background-color: rgba(90, 122, 46, 0.08);
+}
+
+.form-control-custom:focus {
+  border-color: #5A7A2E;
+  box-shadow: none;
+}
+
+/* Glowing Hover Effect for Login Button */
+.btn-login-glow {
+  background: linear-gradient(135deg, #E8720C 0%, #F08424 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(232, 114, 12, 0.35) !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+}
+
+.btn-login-glow:hover, .btn-login-glow:focus {
+  background: linear-gradient(135deg, #F08424 0%, #F5983D 100%) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 114, 12, 0.6) !important;
+}
+
+.login-icon-circle {
+  width: 48px;
+  height: 48px;
+  background: rgba(90, 122, 46, 0.1);
+  border-radius: 12px;
+  color: #5A7A2E;
+}
+
+.login-welcome-title {
+  color: #5A7A2E;
+  font-weight: 800;
+}
+
+.login-alert-error {
+  font-size: 0.88rem;
+  border-left: 4px solid #c53030;
+}
+
+.login-footer-inline {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #97a3ad;
+  letter-spacing: 0.2px;
+}
+
+/* ==========================================================================
+   TOOLTIP MENU SIDEBAR (saat sidebar dikecilkan / mode ikon saja)
+   ========================================================================== */
+.tooltip .tooltip-inner {
+  background: #2f3e1c;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.35rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tooltip.bs-tooltip-right .arrow::before,
+.tooltip.bs-tooltip-auto[x-placement^="right"] .arrow::before {
+  border-right-color: #2f3e1c;
+}
+
+.tooltip.bs-tooltip-left .arrow::before,
+.tooltip.bs-tooltip-auto[x-placement^="left"] .arrow::before {
+  border-left-color: #2f3e1c;
+}
+
+.tooltip.bs-tooltip-top .arrow::before,
+.tooltip.bs-tooltip-auto[x-placement^="top"] .arrow::before {
+  border-top-color: #2f3e1c;
+}
+
+.tooltip.bs-tooltip-bottom .arrow::before,
+.tooltip.bs-tooltip-auto[x-placement^="bottom"] .arrow::before {
+  border-bottom-color: #2f3e1c;
+}
